@@ -1,24 +1,29 @@
 package ht.fds.mbds.moumni.tp3moumni.resource;
 
+import ht.fds.mbds.moumni.tp3moumni.llm.LlmClient;
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
 
 @Path("/guide")
 public class GuideTouristiqueResource {
 
+    @Inject
+    private LlmClient llmClient;
+
     /**
-     * Retourne un tableau contenant le nom de la ville ou du pays indiqué dans l'URL.
+     * Renvoie les deux principaux endroits à visiter dans une ville ou un pays
+     * ainsi que le prix moyen d'un repas dans la devise du pays.
      *
-     * @param villeOuPays nom de la ville ou du pays à visiter
-     * @return tableau dont l'unique élément est le lieu demandé
+     * @param villeOuPays nom de la ville ou du pays demandé
+     * @return informations touristiques au format JSON
      */
     @GET
     @Path("lieu/{ville_ou_pays}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public String[] endroitsDeVisite(@PathParam("ville_ou_pays") String villeOuPays) {
-        return new String[] { villeOuPays };
+    @Produces("application/json")
+    public String endroitsDeVisite(@PathParam("ville_ou_pays") String villeOuPays) {
+        return llmClient.chat(villeOuPays);
     }
 }
