@@ -8,7 +8,7 @@ Raison de l’utilisation de l’IA
 Je voulais un exemple de méthode JAX-RS qui fasse ces deux opérations.
 
 Prompt utilisé
-Après avoir donné la consigne et discuté de la classe GuideTouristiqueResource, j’ai écrit : « donne le code complet ».
+Après avoir donné la consigne et discuté de la classe GuideTouristiqueResource, j’ai écrit : « donne le code complet  ».
 
 Réponse de l’IA
 Extrait de la méthode proposée :

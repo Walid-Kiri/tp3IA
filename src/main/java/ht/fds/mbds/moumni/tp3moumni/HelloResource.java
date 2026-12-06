@@ -2,13 +2,16 @@ package ht.fds.mbds.moumni.tp3moumni;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 
 @Path("/hello-world")
 public class HelloResource {
+
     @GET
+    @Path("personnes/{nom}")
     @Produces("text/plain")
-    public String hello() {
-        return "Hello, Walid!";
+    public String hello(@PathParam("nom") String nom) {
+        return "Hello, " + nom;
     }
 }
