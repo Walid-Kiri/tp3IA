@@ -36,4 +36,4 @@ Réponse de l'IA
 ChatGPT m'a donné le POM complet, adapté à partir de celui du TP2, avec maven.compiler.release réglé à 25.
 
 Ce que j'ai appris
-langchain4j me permet de créer le service IA avec AiServices. Le module langchain4j-google-genai fournit GoogleGenAiChatModel pour appeler Gemini. La version de Java se règle séparément dans les propriétés du POM.
+rien de particulier 
